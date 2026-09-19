@@ -1,7 +1,6 @@
-{
+{inputs, ...}: {
   flake.nixosModules.theming = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
-      dracula-theme
       nordzy-cursor-theme
       dracula-icon-theme
     ];
@@ -14,12 +13,39 @@
     ];
   };
 
+  flake.homeModules.spicetify = {pkgs, ...}: let
+    spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+  in {
+    programs.spicetify = {
+      enable = true;
+
+      # enabledExtensions = with spicePkgs.extensions; [
+      #   adblock
+      #   hidePodcasts
+      #   shuffle
+      # ];
+
+      enabledCustomApps = with spicePkgs.apps; [
+        marketplace
+      ];
+
+      # enabledSnippets = with spicePkgs.snippets; [
+      #   rotatingCoverart
+      #   pointer
+      # ];
+
+      # theme = spicePkgs.themes.fluent;
+      # colorScheme = "dracula";
+    };
+  };
+
   flake.homeModules.theming = {
     pkgs,
     lib,
     ...
   }: {
     home.pointerCursor.enable = true;
+
     stylix = {
       enable = true;
       autoEnable = true;

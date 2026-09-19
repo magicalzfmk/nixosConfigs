@@ -66,7 +66,7 @@
       # VISUAL = "nvim";
       # FLAKE = "$HOME/Configs";
       NH_FLAKE = "$HOME/Configs";
-      # NIXPKGS_ALLOW_UNFREE = 1;
+      NIXPKGS_ALLOW_UNFREE = 1;
       # XDG_DATA_DIRS = lib.mkForce [
       #   "/var/lib/flatpak/exports/share"
       #   "$HOME/.local/share/flatpak/exports/share"

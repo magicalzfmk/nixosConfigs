@@ -9,6 +9,7 @@
         system = "x86_64-linux";
         config.allowUnfree = true;
       };
+      allowUnfree = true;
     };
     modules = with self.nixosModules; [
       # Modules
@@ -16,13 +17,14 @@
       laptopHPHardware
       zfmk
       niri
+      hyprland
       flatpak
       games
       neovim
       nh
       theming
       terminal
-      vm
+      # vm
 
       # Utilities
       desktopUtils
@@ -42,7 +44,10 @@
               config.allowUnfree = true;
             };
           };
-          sharedModules = [inputs.stylix.homeModules.stylix];
+          sharedModules = [
+            inputs.stylix.homeModules.stylix
+            inputs.spicetify-nix.homeManagerModules.default
+          ];
           users.zfmk = {
             imports = with self.homeModules; [
               zfmk
@@ -50,6 +55,8 @@
               neovim
               theming
               terminal
+              hyprland
+              spicetify
             ];
           };
         };

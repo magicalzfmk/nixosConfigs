@@ -67,6 +67,7 @@
       lrcget
       picard
       pavucontrol
+      # spotify
 
       ## System
       celluloid
