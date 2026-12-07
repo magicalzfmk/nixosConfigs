@@ -30,7 +30,7 @@
       steam-run
       protonplus
       mangohud
-      (spkgs.bottles.override {removeWarningPopup = true;})
+      spkgs.bottles
       itch
       ludusavi
 

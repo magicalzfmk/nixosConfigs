@@ -10,6 +10,7 @@
         flup = "nix flake update";
         oste = "nh os test --hostname laptopHP";
         ossw = "nh os switch --hostname laptopHP";
+        hosw = "nh home switch";
         clal = "nh clean all";
       };
     };
