@@ -133,7 +133,7 @@
         bind =
           [
             (bind "SUPER + T" (exec "alacritty"))
-            (bind "SUPER + Space" (exec "${noctaliaExe} ipc call launcher toggle"))
+            (bind "SUPER + Space" (exec "${noctaliaExe} msg panel-toggle launcher"))
             (bind "SUPER + E" (exec "nautilus"))
             (bind "SUPER + B" (exec "firefox"))
             (bind "SUPER + X" (exec "vscodium"))
